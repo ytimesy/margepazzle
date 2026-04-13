@@ -1,0 +1,141 @@
+<% content_for :title, "Merge Puzzle" %>
+
+<main class="merge-puzzle" data-controller="merge-puzzle" data-action="keydown@window->merge-puzzle#handleKeydown">
+  <div class="merge-puzzle__backdrop" aria-hidden="true">
+    <div class="merge-puzzle__glow merge-puzzle__glow--one"></div>
+    <div class="merge-puzzle__glow merge-puzzle__glow--two"></div>
+  </div>
+
+  <div class="merge-puzzle__shell">
+    <section
+      class="merge-puzzle__screen merge-puzzle__screen--landing is-active"
+      data-merge-puzzle-target="startScreen"
+    >
+      <div class="merge-puzzle__hero">
+        <p class="merge-puzzle__eyebrow">Quick rounds. Clean rules. Relentless score chase.</p>
+        <h1 class="merge-puzzle__title">Merge Puzzle</h1>
+        <p class="merge-puzzle__lede">
+          同じ数字をぶつけて 1 段階上へ進化させる、短時間で繰り返し遊べる 4 x 4 パズル。
+          スコアを伸ばしながら、どこまで大きなピースを作れるかを競います。
+        </p>
+      </div>
+
+      <div class="merge-puzzle__landing-grid">
+        <section class="merge-puzzle__panel merge-puzzle__panel--emphasis">
+          <div class="merge-puzzle__score-card">
+            <p class="merge-puzzle__score-label">High Score</p>
+            <p class="merge-puzzle__score-value" data-merge-puzzle-target="titleHighScore">0</p>
+          </div>
+
+          <button class="merge-puzzle__button merge-puzzle__button--primary" data-action="click->merge-puzzle#startGame">
+            Start Game
+          </button>
+        </section>
+
+        <section class="merge-puzzle__panel">
+          <h2 class="merge-puzzle__section-title">How It Works</h2>
+          <ul class="merge-puzzle__list">
+            <li>4 x 4 の盤面で、同じ値のピース同士が接触すると自動でマージされます。</li>
+            <li>1 手ごとに新しいピースが 1 つ追加され、生成された値ぶんスコアが加算されます。</li>
+            <li>空きマスがなく、隣接する同値ピースもない状態でゲームオーバーです。</li>
+          </ul>
+        </section>
+
+        <section class="merge-puzzle__panel">
+          <h2 class="merge-puzzle__section-title">Controls</h2>
+          <ul class="merge-puzzle__list">
+            <li>PC: 矢印キー または WASD</li>
+            <li>Mobile: スワイプ操作</li>
+            <li>いつでも Restart で最初からやり直せます</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="merge-puzzle__screen" data-merge-puzzle-target="playScreen">
+      <div class="merge-puzzle__hud">
+        <div class="merge-puzzle__brand-block">
+          <p class="merge-puzzle__eyebrow">Merge, score, survive</p>
+          <h2 class="merge-puzzle__title merge-puzzle__title--compact">Merge Puzzle</h2>
+        </div>
+
+        <div class="merge-puzzle__scoreboard">
+          <section class="merge-puzzle__score-card">
+            <p class="merge-puzzle__score-label">Score</p>
+            <p class="merge-puzzle__score-value" data-merge-puzzle-target="score">0</p>
+          </section>
+
+          <section class="merge-puzzle__score-card">
+            <p class="merge-puzzle__score-label">High Score</p>
+            <p class="merge-puzzle__score-value" data-merge-puzzle-target="highScore">0</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="merge-puzzle__play-grid">
+        <section class="merge-puzzle__panel merge-puzzle__panel--board">
+          <div class="merge-puzzle__board-shell">
+            <div
+              class="merge-puzzle__board"
+              data-merge-puzzle-target="board"
+              aria-label="Merge Puzzle board"
+            ></div>
+          </div>
+        </section>
+
+        <aside class="merge-puzzle__sidebar">
+          <section class="merge-puzzle__panel">
+            <h3 class="merge-puzzle__section-title">Controls</h3>
+            <div class="merge-puzzle__control-pad">
+              <button class="merge-puzzle__button merge-puzzle__button--ghost" data-direction="up" data-action="click->merge-puzzle#moveFromButton">↑</button>
+              <button class="merge-puzzle__button merge-puzzle__button--ghost" data-direction="left" data-action="click->merge-puzzle#moveFromButton">←</button>
+              <button class="merge-puzzle__button merge-puzzle__button--ghost" data-direction="down" data-action="click->merge-puzzle#moveFromButton">↓</button>
+              <button class="merge-puzzle__button merge-puzzle__button--ghost" data-direction="right" data-action="click->merge-puzzle#moveFromButton">→</button>
+            </div>
+            <p class="merge-puzzle__hint">同じ数字を重ねて、より大きいピースを作ります。</p>
+          </section>
+
+          <section class="merge-puzzle__panel">
+            <h3 class="merge-puzzle__section-title">Actions</h3>
+            <div class="merge-puzzle__action-stack">
+              <button class="merge-puzzle__button merge-puzzle__button--primary" data-action="click->merge-puzzle#restartGame">
+                Restart
+              </button>
+              <button class="merge-puzzle__button merge-puzzle__button--secondary" data-action="click->merge-puzzle#returnToTitle">
+                Title Screen
+              </button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <section class="merge-puzzle__overlay" hidden data-merge-puzzle-target="dialog" role="dialog" aria-modal="true" aria-labelledby="merge-puzzle-game-over-title">
+    <div class="merge-puzzle__dialog">
+      <p class="merge-puzzle__eyebrow">Run complete</p>
+      <h2 class="merge-puzzle__section-title merge-puzzle__section-title--dialog" id="merge-puzzle-game-over-title">Game Over</h2>
+      <div class="merge-puzzle__dialog-stats">
+        <div>
+          <p class="merge-puzzle__score-label">Final Score</p>
+          <p class="merge-puzzle__score-value" data-merge-puzzle-target="dialogScore">0</p>
+        </div>
+        <div>
+          <p class="merge-puzzle__score-label">High Score</p>
+          <p class="merge-puzzle__score-value" data-merge-puzzle-target="dialogHighScore">0</p>
+        </div>
+      </div>
+
+      <div class="merge-puzzle__action-stack">
+        <button class="merge-puzzle__button merge-puzzle__button--primary" data-action="click->merge-puzzle#restartGame">
+          Play Again
+        </button>
+        <button class="merge-puzzle__button merge-puzzle__button--secondary" data-action="click->merge-puzzle#returnToTitle">
+          Back to Title
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <p class="sr-only" aria-live="polite" data-merge-puzzle-target="status"></p>
+</main>
